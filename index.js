@@ -5,7 +5,7 @@ import { checkVariableNames } from "./src/analysers/naming.js";
 import { checkFileLength } from "./src/analysers/length.js";
 import { checkDuplicates } from "./src/analysers/duplicates.js";
 import { checkVariableStyle } from "./src/analysers/variableStyle.js";
-import {checkCssSelectors} from "./src/analysers/cssSelectors.js";
+import { checkCssSelectors } from "./src/analysers/cssSelectors.js";
 
 import { handleError } from "./src/errors.js";
 import { readFileSync } from "fs";
@@ -62,13 +62,25 @@ allResults.forEach((result) => {
   }
 
   if (result.type === "naming") {
-    result.passiveMessage = passive.badVariableName(result.name, result.line, result.reason);
-    result.seriousMessage = serious.badVariableName( result.name, result.line, result.reason);
+    result.passiveMessage = passive.badVariableName(
+      result.name,
+      result.line,
+      result.reason,
+    );
+    result.seriousMessage = serious.badVariableName(
+      result.name,
+      result.line,
+      result.reason,
+    );
   }
 
   if (result.type === "variableStyle") {
-    result.passiveMessage = passive.badVariableStyleSummary(result.dominantStyle);
-    result.seriousMessage = serious.badVariableStyleSummary(result.dominantStyle);
+    result.passiveMessage = passive.badVariableStyleSummary(
+      result.dominantStyle,
+    );
+    result.seriousMessage = serious.badVariableStyleSummary(
+      result.dominantStyle,
+    );
   }
 
   if (result.type === "duplication") {
@@ -78,7 +90,11 @@ allResults.forEach((result) => {
 
   if (result.type === "css-selectors") {
     result.passiveMessage = passive.checkCssSelectors(result.ratio);
-    result.seriousMessage = serious.checkCssSelectors( result.ratio, result.totalSelectors, result.classSelectors);
+    result.seriousMessage = serious.checkCssSelectors(
+      result.ratio,
+      result.totalSelectors,
+      result.classSelectors,
+    );
   }
 });
 
@@ -86,3 +102,4 @@ allResults.forEach((result) => {
 const animationsEnabled = await askForAnimations();
 await printResults(allResults, mode, animationsEnabled);
 
+///This is a little comment
